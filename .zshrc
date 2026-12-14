@@ -25,7 +25,7 @@ alias gbr='git branch'
 alias gpl='git pull'
 alias gps='git push'
 alias gpsf='git push --force-with-lease'
-alias ggr='git grep'
+alias ggr='git grep -n'
 alias cdg='cd-gitroot'
 alias gclean='git branch --merged main | grep -E "fix\/|feature\/" | grep -vE "^\*" | xargs -I % git branch -d %'
 
@@ -242,7 +242,15 @@ alias mysql="mysql --auto-rehash"
 export LESS='-g -i -M -R -S -W -z-4 -x4'
 export PAGER=less
 
-[ -f ~/.zshrc.local ] && source ~/.zshrc.local
-
 # pipenv
 export PIPENV_VENV_IN_PROJECT=true
+
+# pnpm
+export PNPM_HOME="/Users/yuuho.tsuboi/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
